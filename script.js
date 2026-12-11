@@ -13,3 +13,6 @@ function getComputerChoice() {
 function getHumanChoice() {
   return prompt("What's your choice?");
 }
+
+let humanScore = 0;
+let computerScore = 0;
