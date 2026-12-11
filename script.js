@@ -6,6 +6,10 @@ function getComputerChoice() {
     case 2:
       return 'paper';
     default:
-      return 'scissors'
+      return 'scissors';
   }
+}
+
+function getHumanChoice() {
+  return prompt("What's your choice?");
 }
