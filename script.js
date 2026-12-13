@@ -39,6 +39,7 @@ function playRound(humanChoice, computerChoice) {
             humanScore++;
         }
     }
+    
     if (startingHumanScore != humanScore) {
         console.log(`You win, ${humanChoice} beats ${computerChoice}!`);
     } else if (humanChoice != computerChoice) {
@@ -47,3 +48,13 @@ function playRound(humanChoice, computerChoice) {
         console.log('It was a tie.')
     }
 }
+
+function playGame() {
+    for (let i = 0; i < 5; i++) {
+        const humanChoice = getHumanChoice();
+        const computerChoice = getComputerChoice();
+        playRound(humanChoice, computerChoice);
+    }
+}
+
+playGame();
