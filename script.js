@@ -61,6 +61,14 @@ function playGame() {
                 console.log('It was a tie.');
         }
     }
+
+    if (humanScore > computerScore) {
+        console.log("Human wins the game!");
+    } else if (computerScore > humanScore) {
+        console.log("Computer wins the game!");    
+    } else {
+        console.log("Game ends with a tie!");
+    }
 }
 
 playGame();
