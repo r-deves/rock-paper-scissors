@@ -18,42 +18,48 @@ let humanScore = 0;
 let computerScore = 0;
 
 function playRound(humanChoice, computerChoice) {
-    let startingHumanScore = humanScore;
     humanChoice = humanChoice.toLowerCase();
     if (humanChoice == 'rock') {
         if (computerChoice == 'paper') {
-            computerScore++;
+            return 'computer';
         } else if (computerChoice == 'scissors') {
-            humanScore++;
+            return 'human';
         }
     } else if (humanChoice == 'paper') {
         if (computerChoice == 'scissors') {
-            computerScore++;
+            return 'computer';
         } else if (computerChoice == 'rock') {
-            humanScore++;
+            return 'human';
         }
     } else {
         if (computerChoice == 'rock') {
-            computerScore++;
+            return 'computer';
         } else if (computerChoice == 'paper') {
-            humanScore++;
+            return 'human';
         }
     }
-    
-    if (startingHumanScore != humanScore) {
-        console.log(`You win, ${humanChoice} beats ${computerChoice}!`);
-    } else if (humanChoice != computerChoice) {
-        console.log(`You lose, ${computerChoice} beats ${humanChoice}!`);
-    } else {
-        console.log('It was a tie.')
-    }
+
+    return "tie";
 }
 
 function playGame() {
     for (let i = 0; i < 5; i++) {
         const humanChoice = getHumanChoice();
         const computerChoice = getComputerChoice();
-        playRound(humanChoice, computerChoice);
+        result = playRound(humanChoice, computerChoice);
+        
+        switch (result) {
+            case 'human':
+                console.log(`Human wins, ${humanChoice} beats ${computerChoice}.`);
+                humanScore++;
+                break;
+            case 'computer':
+                console.log(`Computer wins, ${computerChoice} beats ${humanChoice}.`);
+                computerScore++;
+                break
+            case 'tie':
+                console.log('It was a tie.');
+        }
     }
 }
 
