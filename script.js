@@ -65,6 +65,12 @@ function playGame() {
         const humanChoice = e.target.textContent;
         const computerChoice = getComputerChoice();
         const result = playRound(humanChoice, computerChoice);
+        
+        if (result === "human") {
+            humanScore++;
+        } else if (result === "computer") {
+            computerScore++;
+        }
     })
 }
 
