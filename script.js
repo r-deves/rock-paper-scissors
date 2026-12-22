@@ -89,6 +89,15 @@ function playGame() {
         }
         
         results.append(round);
+
+        const gameWinner = document.createElement("p");
+        if (humanScore == 5) {
+            gameWinner.textContent = "Human wins the game!";
+            results.append(gameWinner);
+        } else if (computerScore == 5) {
+            gameWinner.textContent = "Computer wins the game!";
+            results.append(gameWinner);
+        }
     });
 }
 
