@@ -43,7 +43,9 @@ function playRound(humanChoice, computerChoice) {
 }
 
 function playGame() {
-    const container = document.querySelector(".container");
+    const body = document.querySelector("body");
+    const container = document.createElement("div");
+    body.appendChild(container);
 
     const choices = document.createElement("div");
     container.appendChild(choices);
@@ -58,6 +60,12 @@ function playGame() {
     choices.appendChild(rock);
     choices.appendChild(paper);
     choices.appendChild(scissors);
+
+    choices.addEventListener("click", (e) => {
+        const humanChoice = e.target.textContent;
+        const computerChoice = getComputerChoice();
+        const result = playRound(humanChoice, computerChoice);
+    })
 }
 
 playGame();
