@@ -43,32 +43,21 @@ function playRound(humanChoice, computerChoice) {
 }
 
 function playGame() {
-    for (let i = 0; i < 5; i++) {
-        const humanChoice = getHumanChoice();
-        const computerChoice = getComputerChoice();
-        result = playRound(humanChoice, computerChoice);
-        
-        switch (result) {
-            case 'human':
-                console.log(`Human wins, ${humanChoice} beats ${computerChoice}.`);
-                humanScore++;
-                break;
-            case 'computer':
-                console.log(`Computer wins, ${computerChoice} beats ${humanChoice}.`);
-                computerScore++;
-                break
-            case 'tie':
-                console.log('It was a tie.');
-        }
-    }
+    const container = document.querySelector(".container");
 
-    if (humanScore > computerScore) {
-        console.log("Human wins the game!");
-    } else if (computerScore > humanScore) {
-        console.log("Computer wins the game!");    
-    } else {
-        console.log("Game ends with a tie!");
-    }
+    const choices = document.createElement("div");
+    container.appendChild(choices);
+
+    const rock = document.createElement("button");
+    rock.textContent = "Rock";
+    const paper = document.createElement("button");
+    paper.textContent = "Paper";
+    const scissors = document.createElement("button");
+    scissors.textContent = "Scissors";
+    
+    choices.appendChild(rock);
+    choices.appendChild(paper);
+    choices.appendChild(scissors);
 }
 
 playGame();
