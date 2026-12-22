@@ -61,17 +61,35 @@ function playGame() {
     choices.appendChild(paper);
     choices.appendChild(scissors);
 
+    const results = document.createElement("div");
+
     choices.addEventListener("click", (e) => {
         const humanChoice = e.target.textContent;
-        const computerChoice = getComputerChoice();
-        const result = playRound(humanChoice, computerChoice);
-        
-        if (result === "human") {
+        let computerChoice = getComputerChoice();
+        const winner = playRound(humanChoice, computerChoice);
+
+        const results = document.createElement("div");
+        container.append(results);
+
+        const round = document.createElement("p");
+
+        computerChoice = computerChoice[0].toUpperCase() 
+            + computerChoice.slice(1);
+
+        if (winner === "human") {
             humanScore++;
-        } else if (result === "computer") {
+            round.textContent = `Human wins! ${humanChoice} 
+                beats ${computerChoice}. ${humanScore}-${computerScore}`;
+        } else if (winner === "computer") {
             computerScore++;
+            round.textContent = `Computer wins. ${computerChoice} 
+                beats ${humanChoice}. ${humanScore}-${computerScore}`;
+        } else {
+            round.textContent = "It was a tie.";
         }
-    })
+        
+        results.append(round);
+    });
 }
 
 playGame();
