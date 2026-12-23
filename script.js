@@ -64,11 +64,19 @@ function playGame() {
     const results = document.createElement("div");
 
     choices.addEventListener("click", (e) => {
+        if (humanScore == 5 || computerScore == 5) {
+            humanScore = 0;
+            computerScore = 0;
+            while (results.firstChild) {
+                console.log("HERE")
+                results.removeChild(results.firstChild);
+            }
+        }
+
         const humanChoice = e.target.textContent;
         let computerChoice = getComputerChoice();
         const winner = playRound(humanChoice, computerChoice);
 
-        const results = document.createElement("div");
         container.append(results);
 
         const round = document.createElement("p");
@@ -97,7 +105,7 @@ function playGame() {
         } else if (computerScore == 5) {
             gameWinner.textContent = "Computer wins the game!";
             results.append(gameWinner);
-        }
+        } 
     });
 }
 
