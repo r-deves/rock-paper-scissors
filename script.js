@@ -67,7 +67,6 @@ choices.addEventListener("click", (e) => {
         humanScore = 0;
         computerScore = 0;
         while (results.firstChild) {
-            console.log("HERE")
             results.removeChild(results.firstChild);
         }
     }
