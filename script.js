@@ -14,8 +14,6 @@ function getHumanChoice() {
   return prompt("What's your choice?");
 }
 
-let humanScore = 0;
-let computerScore = 0;
 
 function playRound(humanChoice, computerChoice) {
     humanChoice = humanChoice.toLowerCase();
@@ -42,40 +40,29 @@ function playRound(humanChoice, computerChoice) {
     return "tie";
 }
 
-const body = document.querySelector("body");
-const container = document.createElement("div");
-body.appendChild(container);
+let humanScore = 0;
+let computerScore = 0;
 
-const choices = document.createElement("div");
-container.appendChild(choices);
+const choices = document.querySelector(".choices");
+const results = document.querySelector(".results");
 
-const rock = document.createElement("button");
-rock.textContent = "Rock";
-const paper = document.createElement("button");
-paper.textContent = "Paper";
-const scissors = document.createElement("button");
-scissors.textContent = "Scissors";
-
-choices.appendChild(rock);
-choices.appendChild(paper);
-choices.appendChild(scissors);
-
-const results = document.createElement("div");
-container.append(results);
+function startNewGame() {
+    humanScore = 0;
+    computerScore = 0;
+    while (results.firstChild) {
+        results.removeChild(results.firstChild);
+    }
+}
 
 choices.addEventListener("click", (e) => {
     if (humanScore == 5 || computerScore == 5) {
-        humanScore = 0;
-        computerScore = 0;
-        while (results.firstChild) {
-            results.removeChild(results.firstChild);
-        }
+        startNewGame();
     }
 
     const humanChoice = e.target.textContent;
     let computerChoice = getComputerChoice();
-    const winner = playRound(humanChoice, computerChoice);
 
+    const winner = playRound(humanChoice, computerChoice);
     const round = document.createElement("p");
 
     computerChoice = computerChoice[0].toUpperCase() 
