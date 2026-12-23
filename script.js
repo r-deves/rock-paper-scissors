@@ -61,6 +61,7 @@ choices.appendChild(paper);
 choices.appendChild(scissors);
 
 const results = document.createElement("div");
+container.append(results);
 
 choices.addEventListener("click", (e) => {
     if (humanScore == 5 || computerScore == 5) {
@@ -74,8 +75,6 @@ choices.addEventListener("click", (e) => {
     const humanChoice = e.target.textContent;
     let computerChoice = getComputerChoice();
     const winner = playRound(humanChoice, computerChoice);
-
-    container.append(results);
 
     const round = document.createElement("p");
 
